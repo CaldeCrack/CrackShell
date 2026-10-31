@@ -9,12 +9,8 @@ hl.bind(cfg.mainMod .. " + P", function()
 	hl.dispatch(hl.dsp.window.pin())
 end)
 hl.bind(cfg.mainMod .. " + F", hl.dsp.window.fullscreen())
+hl.bind(cfg.mainMod .. " + SHIFT + M", hl.dsp.window.fullscreen_state({ action = "toggle", internal = 1, client = 1 }))
 hl.bind(cfg.mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen_state({ action = "toggle", internal = 2, client = 0 }))
-hl.bind(cfg.mainMod .. " + SHIFT + M", function()
-	hl.dispatch(hl.dsp.layout("colresize +conf"))
-	hl.dispatch(hl.dsp.layout("focus r"))
-	hl.dispatch(hl.dsp.layout("focus l"))
-end)
 
 -- Move focus with mainMod + arrow keys
 hl.bind(cfg.mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
